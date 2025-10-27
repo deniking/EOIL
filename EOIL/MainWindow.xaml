@@ -1,0 +1,183 @@
+﻿<Window x:Class="EOIL.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="E-OIL SYSTEM"
+        Width="1280"
+        Height="800"
+        Background="#1C1C1E"
+        WindowStartupLocation="CenterScreen"
+        Icon="Assets/Icons/app.ico">
+
+    <Grid>
+        <!-- ====== Разметка сетки ====== -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="SideMenuColumn" Width="180"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ===== Верхнее меню ===== -->
+        <Menu Grid.Row="0"
+              Grid.ColumnSpan="2"
+              Background="#2A2A2C"
+              Foreground="White"
+              FontSize="14"
+              FontFamily="Segoe UI"
+              Padding="10,0">
+            <Menu.Resources>
+                <Style TargetType="MenuItem">
+                    <Setter Property="Background" Value="#2A2A2C"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="Padding" Value="10,2"/>
+                    <Setter Property="Margin" Value="2,0"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#3A3A3C"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Menu.Resources>
+            <MenuItem Header="Файл"/>
+            <MenuItem Header="Правка"/>
+            <MenuItem Header="Вид"/>
+            <MenuItem Header="Настройки"/>
+            <MenuItem Header="Инструменты"/>
+            <MenuItem Header="Ключи"/>
+            <MenuItem Header="Помощь"/>
+            <MenuItem Header="Окно"/>
+        </Menu>
+
+        <!-- ===== Панель быстрого доступа ===== -->
+        <ToolBar Grid.Row="1"
+                 Grid.ColumnSpan="2"
+                 Background="#2F2F31"
+                 Height="36"
+                 Padding="5,0"
+                 ToolBarTray.IsLocked="True">
+            <StackPanel Orientation="Horizontal" Margin="5,0,0,0">
+                <Button Width="30" Height="30" Margin="3" ToolTip="Кнопка 1"/>
+                <Button Width="30" Height="30" Margin="3" ToolTip="Кнопка 2"/>
+                <Button Width="30" Height="30" Margin="3" ToolTip="Кнопка 3"/>
+                <Button Width="30" Height="30" Margin="3" ToolTip="Кнопка 4"/>
+            </StackPanel>
+        </ToolBar>
+
+        <!-- ===== Боковое меню ===== -->
+        <Border Grid.Row="2"
+                Grid.Column="0"
+                Background="#242426">
+            <StackPanel x:Name="SideMenuPanel"
+                        Background="#242426"
+                        Orientation="Vertical">
+
+                <!-- ===== Шапка меню ===== -->
+                <Grid Background="#2A2A2C" Height="40">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="50"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Кнопка со стрелкой -->
+                    <Button x:Name="CollapseButton"
+                            Grid.Column="0"
+                            Click="CollapseButton_Click"
+                            Background="#2A2A2C"
+                            BorderBrush="Transparent"
+                            Cursor="Hand"
+                            ToolTip="Свернуть меню">
+                        <TextBlock x:Name="CollapseIcon"
+                                   Text="⮜"
+                                   Foreground="White"
+                                   FontSize="18"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Button>
+
+                    <!-- Подпись рядом со стрелкой -->
+                    <TextBlock x:Name="CollapseLabel"
+                               Grid.Column="1"
+                               Text="Свернуть"
+                               Foreground="White"
+                               FontSize="13"
+                               VerticalAlignment="Center"
+                               Margin="6,0,0,0"/>
+                </Grid>
+
+                <!-- ===== Пункты меню ===== -->
+                <StackPanel x:Name="MenuItemsPanel">
+                    <Button Content="Администратор"      Style="{StaticResource NavButtonStyle}" Margin="5,10,5,6"/>
+                    <Button Content="Директор"           Style="{StaticResource NavButtonStyle}" Margin="5,0,5,6"/>
+                    <Button Content="Зам директора"      Style="{StaticResource NavButtonStyle}" Margin="5,0,5,6"/>
+                    <Button Content="Главный бухгалтер"  Style="{StaticResource NavButtonStyle}" Margin="5,0,5,6"/>
+                    <Button Content="Бухгалтер"          Style="{StaticResource NavButtonStyle}" Margin="5,0,5,6"/>
+                    <Button Content="Главный механик"    Style="{StaticResource NavButtonStyle}" Margin="5,0,5,6"/>
+                    <Button Content="Механик"            Style="{StaticResource NavButtonStyle}" Margin="5,0,5,6"/>
+                    <Button Content="Водитель"           Style="{StaticResource NavButtonStyle}" Margin="5,0,5,6"/>
+                    <Button Content="Экспедитор"         Style="{StaticResource NavButtonStyle}" Margin="5,0,5,6"/>
+                    <Button Content="Диспетчер"          Style="{StaticResource NavButtonStyle}" Margin="5,0,5,6"/>
+                    <Button Content="Кладовщик"          Style="{StaticResource NavButtonStyle}" Margin="5,0,5,6"/>
+                    <Button Content="Начальник склада"   Style="{StaticResource NavButtonStyle}" Margin="5,0,5,6"/>
+                    <Button Content="Грузчик"            Style="{StaticResource NavButtonStyle}" Margin="5,0,5,6"/>
+                    <Button Content="Экономист"          Style="{StaticResource NavButtonStyle}" Margin="5,0,5,6"/>
+                    <Button Content="Доктор"             Style="{StaticResource NavButtonStyle}" Margin="5,0,5,10"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ===== Центральная рабочая зона ===== -->
+        <Grid Grid.Row="2" Grid.Column="1" Background="#1C1C1E">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="E-OIL SYSTEM"
+                           Foreground="White"
+                           FontSize="28"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,10"/>
+                <TextBlock Text="Unified GSM Control Platform"
+                           Foreground="#AAAAAA"
+                           FontSize="14"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ===== Нижняя статус-панель ===== -->
+        <Border Grid.Row="3"
+                Grid.ColumnSpan="2"
+                Background="#2A2A2C"
+                Padding="10,5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal"
+                            VerticalAlignment="Center"
+                            Grid.Column="0">
+                    <Ellipse Width="10" Height="10"
+                             Fill="#76C7F2"
+                             VerticalAlignment="Center"
+                             Margin="0,0,5,0"/>
+                    <TextBlock Text="Connected: Local DB"
+                               Foreground="#76C7F2"
+                               FontSize="13"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <TextBlock x:Name="VersionText"
+                           Grid.Column="1"
+                           Foreground="#AAAAAA"
+                           FontSize="13"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Right"
+                           Text="Version 1.0.0.0"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
