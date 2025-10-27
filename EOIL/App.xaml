@@ -21,25 +21,23 @@
                         <Border x:Name="BgBorder"
                                 Background="{TemplateBinding Background}"
                                 CornerRadius="4">
-                            <!-- ОБЕРТКА -->
                             <Grid x:Name="BtnLayoutRoot">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
 
-                                <!-- квадрат под иконку -->
-                                <Rectangle x:Name="IconBox"
-                                           Width="30"
-                                           Height="30"
-                                           Fill="#AAAAAA"
-                                           Margin="10,4,10,4"
-                                           VerticalAlignment="Center"
-                                           HorizontalAlignment="Left"
-                                           RadiusX="6"
-                                           RadiusY="6"/>
+                                <!-- Иконка -->
+                                <Image x:Name="IconBox"
+                                       Width="30"
+                                       Height="30"
+                                       Margin="10,4,10,4"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Left"
+                                       Stretch="Uniform"
+                                       Source="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Tag}"/>
 
-                                <!-- подпись -->
+                                <!-- Подпись -->
                                 <ContentPresenter x:Name="CaptionText"
                                                   Grid.Column="1"
                                                   VerticalAlignment="Center"

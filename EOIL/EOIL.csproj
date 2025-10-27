@@ -16,6 +16,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Assets\Icons\admin.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Icons\admin.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Assets\Icons\app.ico" />
   </ItemGroup>
 

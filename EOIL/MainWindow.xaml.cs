@@ -2,8 +2,6 @@
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Controls.Primitives;
 
 namespace EOIL
 {
@@ -35,7 +33,7 @@ namespace EOIL
         {
             if (_isCollapsed)
             {
-                // панель узкая
+                // ===== СВЁРНУТОЕ МЕНЮ =====
                 SideMenuColumn.Width = new GridLength(50);
                 CollapseIcon.Text = "⮞";
                 CollapseLabel.Visibility = Visibility.Collapsed;
@@ -45,47 +43,37 @@ namespace EOIL
                 {
                     if (child is Button btn)
                     {
-                        // 1. сохранить текст если не сохраняли
-                        if (btn.Tag == null)
-                            btn.Tag = btn.Content;
-
-                        // 2. убрать текст
-                        btn.Content = null;
-
-                        // 3. тултип = роль
-                        if (btn.Tag is string roleName)
-                            btn.ToolTip = roleName;
-
-                        // 4. Перестроить внутреннюю сетку шаблона, чтобы квадрат стал по центру
+                        // Достаём шаблон кнопки
                         btn.ApplyTemplate();
-
                         var root = btn.Template.FindName("BtnLayoutRoot", btn) as Grid;
                         var icon = btn.Template.FindName("IconBox", btn) as FrameworkElement;
                         var caption = btn.Template.FindName("CaptionText", btn) as FrameworkElement;
 
                         if (root != null && icon != null && caption != null)
                         {
-                            // делаем одну колонку (вся ширина под иконку)
+                            // 1. Удаляем колонку для текста
                             root.ColumnDefinitions.Clear();
                             root.ColumnDefinitions.Add(new ColumnDefinition() { Width = new GridLength(1, GridUnitType.Star) });
 
+                            // 2. Центрируем иконку
                             Grid.SetColumn(icon, 0);
-                            icon.Margin = new Thickness(0, 0, 0, 0);
                             icon.HorizontalAlignment = HorizontalAlignment.Center;
+                            icon.VerticalAlignment = VerticalAlignment.Center;
+                            icon.Margin = new Thickness(0);
 
-                            // текст вообще прячем
+                            // 3. Скрываем текст
                             caption.Visibility = Visibility.Collapsed;
                         }
 
-                        // ещё чуть-чуть визуального выравнивания кнопки
-                        btn.Padding = new Thickness(0);
-                        btn.HorizontalContentAlignment = HorizontalAlignment.Stretch;
+                        // Tooltip = имя роли
+                        if (btn.ToolTip == null)
+                            btn.ToolTip = btn.Content?.ToString();
                     }
                 }
             }
             else
             {
-                // панель широкая
+                // ===== РАЗВЁРНУТОЕ МЕНЮ =====
                 SideMenuColumn.Width = new GridLength(180);
                 CollapseIcon.Text = "⮜";
                 CollapseLabel.Visibility = Visibility.Visible;
@@ -95,36 +83,29 @@ namespace EOIL
                 {
                     if (child is Button btn)
                     {
-                        // вернуть текст
-                        if (btn.Tag is string savedText)
-                            btn.Content = savedText;
-
-                        btn.ToolTip = null;
-
-                        // вернуть шаблонную сетку в режим "иконка слева + текст справа"
                         btn.ApplyTemplate();
-
                         var root = btn.Template.FindName("BtnLayoutRoot", btn) as Grid;
                         var icon = btn.Template.FindName("IconBox", btn) as FrameworkElement;
                         var caption = btn.Template.FindName("CaptionText", btn) as FrameworkElement;
 
                         if (root != null && icon != null && caption != null)
                         {
+                            // Возвращаем две колонки: иконка + текст
                             root.ColumnDefinitions.Clear();
                             root.ColumnDefinitions.Add(new ColumnDefinition() { Width = GridLength.Auto });
                             root.ColumnDefinitions.Add(new ColumnDefinition() { Width = new GridLength(1, GridUnitType.Star) });
 
+                            // Иконка слева, выравниваем по левому краю
                             Grid.SetColumn(icon, 0);
-                            icon.Margin = new Thickness(14, 0, 10, 0);
                             icon.HorizontalAlignment = HorizontalAlignment.Left;
+                            icon.Margin = new Thickness(12, 0, 8, 0);
 
+                            // Текст снова показываем
                             Grid.SetColumn(caption, 1);
                             caption.Visibility = Visibility.Visible;
                         }
 
-                        // вернуть отступы и выравнивание как было
-                        btn.Padding = new Thickness(12, 6, 12, 6);
-                        btn.HorizontalContentAlignment = HorizontalAlignment.Left;
+                        btn.ToolTip = null;
                     }
                 }
             }
