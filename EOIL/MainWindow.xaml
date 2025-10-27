@@ -36,11 +36,56 @@
                     <Setter Property="Foreground" Value="White"/>
                     <Setter Property="Padding" Value="10,2"/>
                     <Setter Property="Margin" Value="2,0"/>
-                    <Style.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="#3A3A3C"/>
-                        </Trigger>
-                    </Style.Triggers>
+                    <Setter Property="Cursor" Value="Hand"/>
+                    <Setter Property="BorderBrush" Value="Transparent"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="MenuItem">
+                                <Border x:Name="Border"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="4"
+                            Padding="{TemplateBinding Padding}">
+                                    <Grid>
+                                        <!-- Основной текст -->
+                                        <ContentPresenter
+                                x:Name="HeaderHost"
+                                ContentSource="Header"
+                                RecognizesAccessKey="True"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left"/>
+                                        <!-- Контейнер для подменю -->
+                                        <Popup x:Name="PART_Popup"
+                                   Placement="Bottom"
+                                   IsOpen="{TemplateBinding IsSubmenuOpen}"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Fade">
+                                            <Border Background="#2A2A2C" Padding="2" CornerRadius="4">
+                                                <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                                            </Border>
+                                        </Popup>
+                                    </Grid>
+                                </Border>
+
+                                <ControlTemplate.Triggers>
+                                    <!-- Наведение -->
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Border" Property="Background" Value="#3A3A3C"/>
+                                    </Trigger>
+
+                                    <!-- Нажатие -->
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="Border" Property="Background" Value="#007ACC"/>
+                                    </Trigger>
+
+                                    <!-- Когда открыто подменю -->
+                                    <Trigger Property="IsSubmenuOpen" Value="True">
+                                        <Setter TargetName="Border" Property="Background" Value="#3A3A3C"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
                 </Style>
             </Menu.Resources>
             <MenuItem Header="Файл"/>
@@ -55,16 +100,71 @@
 
         <!-- ===== Панель быстрого доступа ===== -->
         <ToolBar Grid.Row="1"
-                 Grid.ColumnSpan="2"
-                 Background="#2F2F31"
-                 Height="36"
-                 Padding="5,0"
-                 ToolBarTray.IsLocked="True">
+         Grid.ColumnSpan="2"
+         Background="#2F2F31"
+         Height="42"
+         Padding="5,0"
+         ToolBarTray.IsLocked="True">
+
+            <ToolBar.Resources>
+                <!-- Стиль для кнопок быстрого доступа -->
+                <Style TargetType="Border" x:Key="QuickAccessButtonStyle">
+                    <Setter Property="Width" Value="30"/>
+                    <Setter Property="Height" Value="30"/>
+                    <Setter Property="Margin" Value="3"/>
+                    <Setter Property="CornerRadius" Value="6"/>
+                    <Setter Property="Background" Value="#2A2A2C"/>
+                    <Setter Property="Cursor" Value="Hand"/>
+                    <Setter Property="SnapsToDevicePixels" Value="True"/>
+
+                    <Style.Triggers>
+                        <!-- Наведение -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#3A3A3C"/>
+                        </Trigger>
+
+                        <!-- Состояние нажатия (визуальный клик) -->
+                        <EventTrigger RoutedEvent="MouseLeftButtonDown">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <ColorAnimation Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                            To="#007ACC"
+                                            Duration="0:0:0.05" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+
+                        <!-- Возврат после отпускания -->
+                        <EventTrigger RoutedEvent="MouseLeftButtonUp">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <ColorAnimation Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                            To="#2A2A2C"
+                                            Duration="0:0:0.15" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ToolBar.Resources>
+
             <StackPanel Orientation="Horizontal" Margin="5,0,0,0">
-                <Button Width="30" Height="30" Margin="3" ToolTip="Кнопка 1"/>
-                <Button Width="30" Height="30" Margin="3" ToolTip="Кнопка 2"/>
-                <Button Width="30" Height="30" Margin="3" ToolTip="Кнопка 3"/>
-                <Button Width="30" Height="30" Margin="3" ToolTip="Кнопка 4"/>
+                <!-- 15 одинаковых заготовок -->
+                <Border Style="{StaticResource QuickAccessButtonStyle}" ToolTip="Кнопка 1"/>
+                <Border Style="{StaticResource QuickAccessButtonStyle}" ToolTip="Кнопка 2"/>
+                <Border Style="{StaticResource QuickAccessButtonStyle}" ToolTip="Кнопка 3"/>
+                <Border Style="{StaticResource QuickAccessButtonStyle}" ToolTip="Кнопка 4"/>
+                <Border Style="{StaticResource QuickAccessButtonStyle}" ToolTip="Кнопка 5"/>
+                <Border Style="{StaticResource QuickAccessButtonStyle}" ToolTip="Кнопка 6"/>
+                <Border Style="{StaticResource QuickAccessButtonStyle}" ToolTip="Кнопка 7"/>
+                <Border Style="{StaticResource QuickAccessButtonStyle}" ToolTip="Кнопка 8"/>
+                <Border Style="{StaticResource QuickAccessButtonStyle}" ToolTip="Кнопка 9"/>
+                <Border Style="{StaticResource QuickAccessButtonStyle}" ToolTip="Кнопка 10"/>
+                <Border Style="{StaticResource QuickAccessButtonStyle}" ToolTip="Кнопка 11"/>
+                <Border Style="{StaticResource QuickAccessButtonStyle}" ToolTip="Кнопка 12"/>
+                <Border Style="{StaticResource QuickAccessButtonStyle}" ToolTip="Кнопка 13"/>
+                <Border Style="{StaticResource QuickAccessButtonStyle}" ToolTip="Кнопка 14"/>
+                <Border Style="{StaticResource QuickAccessButtonStyle}" ToolTip="Кнопка 15"/>
             </StackPanel>
         </ToolBar>
 

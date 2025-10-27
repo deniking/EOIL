@@ -11,7 +11,7 @@
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="FontFamily" Value="Segoe UI"/>
             <Setter Property="HorizontalContentAlignment" Value="Left"/>
-            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Padding" Value="12,8"/>
             <Setter Property="BorderBrush" Value="Transparent"/>
             <Setter Property="Cursor" Value="Hand"/>
 
@@ -21,7 +21,7 @@
                         <Border x:Name="BgBorder"
                                 Background="{TemplateBinding Background}"
                                 CornerRadius="4">
-                            <!-- ОБЕРТКА, чтоб мы могли управлять выравниванием -->
+                            <!-- ОБЕРТКА -->
                             <Grid x:Name="BtnLayoutRoot">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
@@ -30,12 +30,14 @@
 
                                 <!-- квадрат под иконку -->
                                 <Rectangle x:Name="IconBox"
-                                           Width="20"
-                                           Height="20"
+                                           Width="30"
+                                           Height="30"
                                            Fill="#AAAAAA"
-                                           Margin="14,0,10,0"
+                                           Margin="10,4,10,4"
                                            VerticalAlignment="Center"
-                                           HorizontalAlignment="Left"/>
+                                           HorizontalAlignment="Left"
+                                           RadiusX="6"
+                                           RadiusY="6"/>
 
                                 <!-- подпись -->
                                 <ContentPresenter x:Name="CaptionText"
