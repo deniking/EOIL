@@ -134,11 +134,11 @@
                 <StackPanel x:Name="MenuItemsPanel">
 
                     <Button Content="Администратор"      Style="{StaticResource NavButtonStyle}" Tag="Assets/Icons/admin.png"            Margin="5,10,5,6"/>
-                    <Button Content="Директор"           Style="{StaticResource NavButtonStyle}" Tag="Assets/Icons/director.png"         Margin="5,0,5,6"/>
-                    <Button Content="Зам директора"      Style="{StaticResource NavButtonStyle}" Tag="Assets/Icons/deputy.png"           Margin="5,0,5,6"/>
-                    <Button Content="Главный бухгалтер"  Style="{StaticResource NavButtonStyle}" Tag="Assets/Icons/chief_accountant.png" Margin="5,0,5,6"/>
+                    <!--<Button Content="Директор"           Style="{StaticResource NavButtonStyle}" Tag="Assets/Icons/director.png"         Margin="5,0,5,6"/>-->
+                    <Button Content="Зам. директора"      Style="{StaticResource NavButtonStyle}" Tag="Assets/Icons/deputy.png"           Margin="5,0,5,6"/>
+                    <!--<Button Content="Гл. бухгалтер"  Style="{StaticResource NavButtonStyle}" Tag="Assets/Icons/chief_accountant.png" Margin="5,0,5,6"/>-->
                     <Button Content="Бухгалтер"          Style="{StaticResource NavButtonStyle}" Tag="Assets/Icons/accountant.png"       Margin="5,0,5,6"/>
-                    <Button Content="Главный механик"    Style="{StaticResource NavButtonStyle}" Tag="Assets/Icons/chief_mechanic.png"   Margin="5,0,5,6"/>
+                    <Button Content="Гл. механик"    Style="{StaticResource NavButtonStyle}" Tag="Assets/Icons/chief_mechanic.png"   Margin="5,0,5,6"/>
                     <Button Content="Механик"            Style="{StaticResource NavButtonStyle}" Tag="Assets/Icons/mechanic.png"         Margin="5,0,5,6"/>
                     <Button Content="Водитель"           Style="{StaticResource NavButtonStyle}" Tag="Assets/Icons/driver.png"           Margin="5,0,5,6"/>
                     <Button Content="Экспедитор"         Style="{StaticResource NavButtonStyle}" Tag="Assets/Icons/expeditor.png"        Margin="5,0,5,6"/>

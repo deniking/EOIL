@@ -16,14 +16,40 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Assets\Icons\accountant.png" />
     <None Remove="Assets\Icons\admin.png" />
+    <None Remove="Assets\Icons\app.png" />
+    <None Remove="Assets\Icons\chief_accountant.png" />
+    <None Remove="Assets\Icons\deputy.png" />
+    <None Remove="Assets\Icons\director.png" />
+    <None Remove="Assets\Icons\start.png" />
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Assets\Icons\accountant.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
     <Resource Include="Assets\Icons\admin.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="Assets\Icons\app.ico" />
+    <Resource Include="Assets\Icons\app.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\app.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\chief_accountant.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\deputy.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\director.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Icons\start.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
   </ItemGroup>
 
 </Project>
